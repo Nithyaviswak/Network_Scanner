@@ -1,7 +1,12 @@
-pytest==7.4.0
-pytest-cov==4.1.0
-black==23.7.0
-mypy==1.5.1
-flake8==6.1.0
-pylint==2.17.5
-memory-profiler==0.61.0 
+-r requirements.txt
+
+pytest>=7.4.0,<9.0.0
+pytest-cov>=4.1.0,<7.0.0
+black>=23.7.0
+mypy>=1.5.1
+flake8>=6.1.0
+pylint>=2.17.5
+memory-profiler>=0.61.0
+
+# Needed by pytest plugins on Python 3.12+; older pins break `import anyio`.
+typing-extensions>=4.12.0

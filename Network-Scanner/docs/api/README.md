@@ -8,12 +8,15 @@ The `NetworkScanner` class provides methods for performing various types of netw
 
 ```python
 class NetworkScanner:
-    def __init__(self, timeout: int = 2):
+    def __init__(self, timeout: float = 2):
         """
         Initialize the NetworkScanner with a timeout value.
 
         Args:
-            timeout (int): Timeout in seconds for network operations (default: 2)
+            timeout (float): Timeout in seconds for network operations (default: 2)
+
+        Raises:
+            ValueError: If timeout is not a positive number.
         """
 ```
 
@@ -48,6 +51,10 @@ def tcp_scan(self, target: str, ports: List[int]) -> Dict[int, str]:
     Returns:
         Dict[int, str]: Dictionary mapping port numbers to their status
                         Status can be: "open", "closed", "filtered", or "error"
+
+    Notes:
+        Probes are batched into a single Scapy sr() call, so all ports share
+        one timeout window instead of one timeout per port.
     """
 ```
 
@@ -60,10 +67,11 @@ def arp_scan(self, network: str) -> List[Dict[str, str]]:
 
     Args:
         network (str): Network address with subnet (e.g., "192.168.1.0/24")
+                       or a single IPv4 address (scanned as /32)
 
     Returns:
         List[Dict[str, str]]: List of dictionaries containing IP and MAC addresses
-                             of discovered hosts
+                             of discovered hosts. Empty on error.
     """
 ```
 
@@ -80,9 +88,21 @@ def scan_network(self, target: str, scan_type: str = "all", ports: Optional[List
         ports (Optional[List[int]]): List of ports to scan (required for TCP scan)
 
     Returns:
-        Dict: Dictionary containing scan results for each type of scan performed
+        Dict: Dictionary containing scan results for each type of scan performed.
+              Values are None when a scan was skipped or its input was invalid.
     """
 ```
+
+## Validation Helpers
+
+```python
+def validate_ip(self, ip: str) -> bool
+def validate_network(self, network: str) -> bool
+def validate_port(self, port: int) -> bool
+def validate_ports(self, ports: Optional[List[int]]) -> bool
+```
+
+Only IPv4 is supported. Ports must be integers in the range 1-65535.
 
 ## Usage Examples
 
@@ -128,10 +148,11 @@ results = scanner.scan_network(
 
 All methods include error handling and will:
 
--   Return appropriate default values on error
+-   Return appropriate default values on error (`False`, `[]`, or `None` fields)
 -   Print error messages to stdout
 -   Handle network timeouts gracefully
 -   Validate input parameters
+-   Raise `ValueError` from `tcp_scan` when the target or ports are invalid
 
 ## Notes
 

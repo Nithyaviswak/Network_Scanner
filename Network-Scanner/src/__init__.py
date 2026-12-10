@@ -1,3 +1,1 @@
-"""
-Network Scanner package.
-""" 
+"""Network Scanner package."""

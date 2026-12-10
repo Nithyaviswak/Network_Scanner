@@ -6,7 +6,7 @@ This guide provides information for developers who want to contribute to the Net
 
 ### Prerequisites
 
--   Python 3.6 or higher
+-   Python 3.8 or higher
 -   Git
 -   Virtual environment (recommended)
 -   Code editor/IDE
@@ -40,10 +40,16 @@ This guide provides information for developers who want to contribute to the Net
 ```
 network-scanner/
 ├── src/
-│   ├── main.py         # Command-line interface
+│   ├── main.py         # Modern command-line interface
 │   └── scanner.py      # Core scanning functionality
-├── tests/              # Test files
-├── docs/              # Documentation
+├── _imports_/
+│   └── banner.py       # ASCII banner for the legacy CLI
+├── main.py             # Legacy `-ip` entry point
+├── tests/              # Unit and integration tests
+├── scripts/            # Metrics helper
+├── docs/               # Documentation
+├── conftest.py         # Adds the project root to sys.path
+├── pytest.ini          # Pytest configuration and markers
 ├── requirements.txt    # Production dependencies
 └── requirements-dev.txt # Development dependencies
 ```
@@ -77,16 +83,19 @@ network-scanner/
 
 ```bash
 python -m pytest tests/
+python -m pytest --cov=src --cov=main --cov=_imports_ --cov-report=term-missing
 ```
+
+Network integration tests are skipped unless `RUN_INTEGRATION_TESTS=1` is set.
 
 ### Test Structure
 
 ```
 tests/
-├── __init__.py
-├── test_scanner.py
-├── test_main.py
-└── test_integration.py
+├── test_scanner.py       # Unit tests with mocked Scapy I/O
+├── test_main.py          # CLI parsing and reporting
+├── test_legacy_cli.py    # Legacy entry point and banner
+└── test_integration.py   # Opt-in live-network tests
 ```
 
 ### Writing Tests

@@ -6,7 +6,7 @@ This guide provides comprehensive instructions for installing, configuring, and 
 
 ### Prerequisites
 
--   Python 3.6 or higher
+-   Python 3.8 or higher
 -   pip (Python package installer)
 -   Root/Administrator privileges
 -   Network access
@@ -50,7 +50,8 @@ This guide provides comprehensive instructions for installing, configuring, and 
 3. **Scan Types**
     - Choose scan type with `-t` or `--type` option
     - Available types: all, icmp, tcp, arp
-    - Example: `python src/main.py 192.168.1.1 -t tcp`
+    - Example: `python src/main.py 192.168.1.1 -t tcp -p 80,443`
+    - `-p` is required for a TCP-only scan
 
 ## Usage Examples
 

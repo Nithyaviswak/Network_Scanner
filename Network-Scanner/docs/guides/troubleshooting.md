@@ -101,6 +101,7 @@ This guide helps you identify and resolve common issues with the Network Scanner
 
     - Solution: Verify IP address format
     - Example: `192.168.1.1` or `192.168.1.0/24`
+    - IPv6 addresses are not supported
 
 2. **"No route to host"**
 
@@ -119,6 +120,15 @@ This guide helps you identify and resolve common issues with the Network Scanner
     - Check network connectivity
     - Verify target is reachable
 
+5. **"No libpcap provider available" / "Interface not found" (Windows)**
+    - Solution: Install Npcap with WinPcap API compatibility
+    - Run the terminal as Administrator
+    - Verify the interface with `python -c "from scapy.all import conf; print(conf.iface)"`
+
+6. **`TypeError: type 'typing.TypeVar' is not an acceptable base type`**
+    - Solution: An outdated `typing-extensions` breaks pytest plugins on Python 3.12
+    - Run `pip install -r requirements-dev.txt`
+
 ## Performance Issues
 
 ### Slow Scanning
@@ -126,7 +136,7 @@ This guide helps you identify and resolve common issues with the Network Scanner
 **Causes:**
 
 -   Large port ranges
--   Low timeout values
+-   High-latency network path
 -   Network congestion
 -   System resource limitations
 
@@ -160,10 +170,10 @@ This guide helps you identify and resolve common issues with the Network Scanner
 
 ## Debugging Tips
 
-1. **Enable Verbose Output**
+1. **Inspect Available Options**
 
     ```bash
-    python src/main.py 192.168.1.1 -v
+    python src/main.py --help
     ```
 
 2. **Check System Logs**

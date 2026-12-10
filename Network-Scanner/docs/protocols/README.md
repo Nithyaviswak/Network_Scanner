@@ -49,8 +49,8 @@ TCP port scanning is used to determine which ports are open, closed, or filtered
 
 -   Uses TCP SYN scanning (half-open scanning)
 -   Sends RST packet to close connections after receiving SYN-ACK
--   Can scan multiple ports simultaneously
--   Default timeout: 2 seconds per port
+-   Batches all port probes into one send/receive call
+-   Default timeout: 2 seconds for the whole sweep (not per port)
 
 ### Example Packet Structure
 
@@ -78,7 +78,7 @@ ARP (Address Resolution Protocol) scanning is used to discover hosts on a local 
 
 -   Works only on local networks
 -   Uses broadcast MAC address (ff:ff:ff:ff:ff:ff)
--   Default subnet mask: /24 if not specified
+-   A single IPv4 address is scanned as a /32 host
 -   Default timeout: 2 seconds
 
 ### Example Packet Structure
@@ -133,9 +133,9 @@ ARP Request:
 
 2. **TCP Limitations**
 
-    - Slower than other methods
+    - Packet loss can hide open ports
     - May trigger security alerts
-    - Requires more resources
+    - Requires elevated privileges for raw sockets
 
 3. **ARP Limitations**
     - Works only on local networks
